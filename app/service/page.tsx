@@ -85,7 +85,7 @@ function ServiceContent() {
               productId: product.productId,
               name: product.name,
               cover: product.cover,
-              price: product.price
+              price: product.basePrice
             }
           }
           return [...prev, productMessage]

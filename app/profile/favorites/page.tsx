@@ -81,7 +81,7 @@ export default function FavoritesPage() {
                   </div>
                   <div className="flex items-center justify-between">
                     <p className="text-primary font-semibold">
-                      ¥{product.price.toLocaleString()}
+                      ¥{product.basePrice.toLocaleString()}
                     </p>
                     {editMode && (
                       <Button

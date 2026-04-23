@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useMemo } from "react"
-import { useSearchParams, useRouter } from "next/navigation"
+import { useRouter } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 import { Gift, Heart, Check, AlertCircle, User, Phone, MapPin, Ruler } from "lucide-react"
@@ -23,9 +23,7 @@ const mockGiftData = {
 }
 
 export default function GiftClaimPage() {
-  const searchParams = useSearchParams()
   const router = useRouter()
-  const giftToken = searchParams.get('token') || 'gift_abc123'
   
   // 模拟获取礼品数据
   const gift = useMemo(() => mockGiftData, [])
@@ -112,7 +110,7 @@ export default function GiftClaimPage() {
               <h3 className="text-sm font-medium text-foreground mb-3">下一步</h3>
               <div className="space-y-3">
                 <Link 
-                  href="/profile/measurement"
+                  href="/profile/measurements"
                   className="flex items-center gap-3 p-3 bg-background rounded-lg hover:bg-muted/50 transition-colors"
                 >
                   <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
@@ -252,7 +250,7 @@ export default function GiftClaimPage() {
                 {gift.product.subTitle}
               </p>
               <p className="text-base font-medium text-primary mt-2">
-                ¥{gift.product.price.toLocaleString()}
+                ¥{gift.product.basePrice.toLocaleString()}
               </p>
             </div>
           </div>
